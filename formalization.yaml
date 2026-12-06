@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lightface Analytic Completeness of Topological Conjugacy for Effective Cantor Dynamics (MathOverflow 371102)"
+  description: >-
+    Unconditional Lean 4 affirmative resolution of MathOverflow question 371102
+    ("Difficulty of homeomorphism of effective Cantor dynamics", posed on
+    September 7, 2020 by Ville Salo), accompanied by the AMS LaTeX paper in
+    paper/mathoverflow_371102.tex. Indexing effective transformations of the
+    Cantor space X = {0, 1}^Nat via an explicit primitive recursive Godel
+    bijection on partial recursive bit-oracle codes executing sequential one-way
+    stream emission M : X -> {0, 1}^* union X, we prove that the Godel-pair
+    topological conjugacy index set EffectiveCantorIso of effective Cantor
+    self-homeomorphisms is lightface Sigma^1_1-complete (in fact
+    Sigma^1_1-1-complete via an injective primitive recursive reduction), and
+    that the same holds simultaneously for flip-conjugacy
+    EffectiveCantorFlipIso; hence neither set belongs to Pi^1_1, to the
+    hyperarithmetical class Delta^1_1, or to any level of the arithmetical
+    hierarchy. The hardness reduction assigns to every even-child rooted tree S
+    on Nat^{<Nat} a zero-entropy asymptotically fixed Cantor homeomorphism f_S
+    with sharp uniform lookahead 5, linear forward orbit complexity, and exact
+    heteroclinic conjugacy classification f_{S_1} ~ f_{S_2} iff S_1 and S_2 are
+    isomorphic as rooted trees, composed with a replicated Kleene-Brouwer graph
+    unfolding; we further establish equivalence with Mathlib RecursiveIn and
+    direct Type-2 bit-oracle machines, Pi^0_2-completeness of totality,
+    injectivity, surjectivity, and defining a Cantor homeomorphism, and sharp
+    Sigma^0_3-completeness and strict containment of computable conjugacy
+    EffectiveCantorComputableIso.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+  homepage: "https://github.com/shubhamphal/mathoverflow-371102"
+
+classification:
+  arxiv: ["math.DS", "math.LO"]
+  msc2020: ["03D55", "03D80", "03E15", "37B05", "37B10", "54H20"]
+
+sources:
+  - title: "Lightface Analytic Completeness of Topological Conjugacy for Effective Cantor Dynamics"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_371102.tex"
+    relationship: "other"
+    note: "Original affirmative proof of MathOverflow 371102 proving lightface Sigma^1_1-completeness (and injective primitive recursive Sigma^1_1-1-hardness) of topological conjugacy and flip-conjugacy of effective Cantor self-homeomorphisms on {0, 1}^Nat via sharp lookahead-5 zero-entropy unary-block heteroclinic Cantor homeomorphisms and replicated Kleene-Brouwer graph unfolding, together with direct-oracle 1-equivalence, Pi^0_2-completeness of the domain index sets, and Sigma^0_3-completeness and strict separation of computable conjugacy, formalized in Lean 4 with companion AMS LaTeX paper (paper/mathoverflow_371102.tex, paper/mathoverflow_371102.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Difficulty of homeomorphism of effective Cantor dynamics"
+    contributors:
+      - name: "Ville Salo"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/371102"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/371102"
+    relationship: "background"
+    note: "MathOverflow question 371102 (posed September 7, 2020 by Ville Salo), asking for the smallest level of the arithmetical, hyperarithmetical, or analytical hierarchy containing the set of Godel numbers of pairs of bit-oracle Turing machines defining topologically conjugate self-homeomorphisms of X = {0, 1}^Nat, and specifically whether this isomorphism problem is lightface Sigma^1_1-complete."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Isomorphism relations on computable structures"
+    authors:
+      - "E. B. Fokina"
+      - "S.-D. Friedman"
+      - "V. Harizanov"
+      - "J. F. Knight"
+      - "C. McCoy"
+      - "A. Montalban"
+    type: "paper"
+    location: "Journal of Symbolic Logic 77 (2012), no. 1, 122-132 (doi:10.2178/jsl/1327068695)"
+    relationship: "background"
+    note: "Establishes lightface Sigma^1_1-completeness of isomorphism for computable trees and countable structures alongside Harrison (1968, doi:10.2307/1994961) and Camerlo-Gao (2001, doi:10.1090/S0002-9947-00-02659-3); the Kleene-Brouwer ordering and replicated rooted-tree unfolding here are formalized completely from first principles in Mathoverflow371102.lean."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Computable Analysis: An Introduction"
+    authors:
+      - "K. Weihrauch"
+    type: "book"
+    location: "Texts in Theoretical Computer Science, EATCS Series, Springer-Verlag, Berlin, 2000 (doi:10.1007/978-3-642-56999-9)"
+    relationship: "background"
+    note: "Standard reference for Type-2 bit-oracle stream computability on Cantor space {0, 1}^Nat, alongside Rogers (1967), Kechris (1995, doi:10.1007/978-1-4612-4190-4), Westrick (2013, arXiv:1303.2244), Salo (2020, arXiv:2011.07827; 2023, doi:10.1112/plms.12567), and Deka-Kasprzak-Kunde-Kwietniak-Garcia-Ramos (2026, arXiv:2609.14656)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing computability-theoretic and topological-dynamical proof construction, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 6 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 371102; formalized from first principles over Mathlib without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents designed the sharp lookahead-5 zero-entropy unary-block heteroclinic Cantor homeomorphism construction, the replicated Kleene-Brouwer graph unfolding, and the five-tier index-set classification, wrote Mathoverflow371102.lean, and prepared paper/mathoverflow_371102.tex."
+
+fidelity:
+  divergences: >-
+    None. Partial recursive bit-oracle codes with a primitive recursive Godel
+    bijection onto Nat (proved equivalent to Mathlib Nat.RecursiveIn), sequential
+    one-way bit-stream emission in {0, 1}^* union {0, 1}^Nat (proved 1-equivalent
+    to direct Type-2 bit-oracle evaluation), homeomorphisms of (Nat -> Bool) with
+    the Mathlib product topology (proved automatically continuous from
+    bijectivity), topological conjugacy, flip-conjugacy, computable conjugacy,
+    and the lightface Pi^0_2, Sigma^0_3, arithmetical, Sigma^1_1, Pi^1_1, and
+    Delta^1_1 classes and Mathlib ManyOneReducible completeness are formalized
+    directly with zero unformalized hypotheses.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 30 exported theorems (zero sorry, zero decide tactic or native_decide, zero set_option or maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), independent numerical check of the orbit-complexity table, verbatim fidelity audit against MathOverflow 371102, and 86/86 declaration-level alignment check against paper/mathoverflow_371102.tex."
+
+alignment:
+  namespace: "Mathoverflow371102"
+  statements:
+    - source: "Theorem 2.1 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.decodeOracle_encodeOracle_bijection"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "The Godel encoding `encodeOracle` and decoding `decodeOracle` form an exact bijection between `OracleCode` and `Nat`."
+    - source: "Theorem 2.2 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.mem_evalOracle_iff_evalOracleN"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Exact bounded-fuel and finite-use characterization of `evalOracle`: `v in evalOracle x c n` holds if and only if `evalOracleN k (boolPrefix x k) c n = some v` for some fuel `k`."
+    - source: "Theorem 2.3 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.primrec_evalOracleN"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "The universal bounded-fuel oracle evaluator `evalOracleN` is primitive recursive in the fuel, oracle prefix, Godel code, and input."
+    - source: "Theorem 2.4 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.exists_oracleCode_iff_recursiveIn"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Church-Turing and Kleene equivalence for `OracleCode`: the partial functions computed by `OracleCode` on oracle `x : Nat -> Bool` are precisely the partial functions `Nat.RecursiveIn` the single-bit query oracle of `x`."
+    - source: "Theorem 2.5 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.continuous_of_definesCantorMap"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Automatic continuity (Brouwer-Kreisel): every total map `f : (Nat -> Bool) -> (Nat -> Bool)` defined by an oracle machine is continuous with respect to the product topology on `{0, 1}^Nat`."
+    - source: "Theorem 2.6 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.exists_definesCantorHomeo_iff_bijective"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "An oracle machine defines a homeomorphism of `X = {0, 1}^Nat` if and only if it defines a bijective total map `X -> X` (continuity of both the map and its inverse are automatic)."
+    - source: "Theorem 2.7 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.effectiveCantorIso_oneOneEquiv_direct"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Model-invariance of the effective Cantor isomorphism problem: the sequential one-way stream index set `EffectiveCantorIso` and the direct Type-2 bit-oracle index set `DirectEffectiveCantorIso` are one-one equivalent (mutually reducible by injective primitive recursive maps)."
+    - source: "Theorem 3.1 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.hierarchy_separation_of_isSigma11Complete"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Diagonal hierarchy separation: no `Sigma^1_1`-complete predicate on `Nat` belongs to `Pi^1_1`, to the hyperarithmetical class `Delta^1_1`, or to any finite level of the arithmetical hierarchy."
+    - source: "Theorem 3.3 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.effectiveCantorHomeo_pi02_complete"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Exact `Pi^0_2`-completeness of totality, injectivity, surjectivity, and defining a homeomorphism for effective Cantor maps (confirming and sharpening the `Pi^0_2` index-set upper bounds)."
+    - source: "Theorem 3.4 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.isSigma11_effectiveCantorIso_and_flip"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "The effective Cantor isomorphism index set `EffectiveCantorIso` belongs to the lightface analytical class `Sigma^1_1`, and so does the flip-conjugacy index set `EffectiveCantorFlipIso`."
+    - source: "Theorem 4.1 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeoMap_lookahead_five"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Sharp uniform lookahead `delta = 5` (`16`-Lipschitz regularity) of `treeHomeoMap S` for every predicate `S : List Nat -> Bool`."
+    - source: "Theorem 4.2 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeoMap_left_inv"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "`treeHomeoInvMap S` is a left inverse to `treeHomeoMap S` on `{0, 1}^Nat`."
+    - source: "Theorem 4.2 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeoMap_right_inv"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "`treeHomeoInvMap S` is a right inverse to `treeHomeoMap S` on `{0, 1}^Nat`."
+    - source: "Theorem 4.2 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.continuous_treeHomeoMap"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Continuity of `treeHomeoMap S` on `{0, 1}^Nat` with the product topology."
+    - source: "Theorem 4.2 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.continuous_treeHomeoInvMap"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Continuity of `treeHomeoInvMap S` on `{0, 1}^Nat` with the product topology."
+    - source: "Theorem 4.3 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.not_treeHomeo_lookahead_four"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Sharpness of the uniform lookahead constant `delta = 5`: lookahead `4` fails for the two-node even-child rooted tree `S = {[], [0]}` at coordinate `k = 0`."
+    - source: "Theorem 4.4 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeo_asymptotically_fixed"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Asymptotic fixedness of `treeHomeo S`: every orbit converges in both time directions to fixed points, every periodic point is a fixed point, and the non-wandering set coincides with the fixed- point set."
+    - source: "Theorem 4.5 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeo_linear_orbit_complexity"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Uniform linear clopen-partition orbit complexity (hence zero Bowen-Dinaburg topological entropy) of `treeHomeo S`: for every resolution `r` and horizon `N >= 1`, the set of length-`N` forward cylinder-`r` orbit traces has cardinality at most `2^r + 2^(2r + 1) * (2r + N)`, uniformly over all predicates `S : List Nat -> Bool`."
+    - source: "Theorem 4.6 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeo_heteroclinic_iff"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Exact characterization of the heteroclinic directed graph of `treeHomeo S`: `p ~> q` holds if and only if `p = p_{sigma ++ [a]}` and `q = p_sigma` for some active child edge `sigma ++ [a] in S`."
+    - source: "Theorem 4.7 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeo_conjugate_iff_rootedTreesIso"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Exact dynamical classification of the heteroclinic Cantor homeomorphisms `treeHomeo S`: for all even-child rooted trees `S_1, S_2`, `treeHomeo S_1` and `treeHomeo S_2` are topologically conjugate in `Homeo({0, 1}^Nat)` if and only if `S_1` and `S_2` are isomorphic as rooted trees."
+    - source: "Theorem 4.7 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.treeHomeo_not_conjugate_symm"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Out-degree obstruction excluding inverse conjugacy: if `S_2` has at least two distinct children at the root `[]`, then `treeHomeo S_1` is never topologically conjugate to `(treeHomeo S_2).symm`."
+    - source: "Theorem 5.1 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.kleene_brouwer_illFounded_iff"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "The Kleene-Brouwer characterization of ill-foundedness: a rooted tree `T` on `Nat` has an infinite branch if and only if `(T, <_KB)` admits an infinite strictly descending chain."
+    - source: "Theorem 5.2 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.kbUnfold_iso_iff_hasInfiniteBranch"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Exact `aleph_0`-replicated bisimulation dichotomy: for every rooted tree `T`, the two even-child trees `kbLeftTree T` and `kbRightTree T` are isomorphic as rooted trees if and only if `T` has an infinite branch."
+    - source: "Theorem 5.3 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.uniform_oracleCode_for_treeHomeo"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Uniform effective realizability of `treeHomeo`: for every computable family of predicates `S : Nat x List Nat -> Bool`, there is an injective primitive recursive index map `idx : Nat -> Nat` such that `decodeOracle (idx n)` defines the Cantor homeomorphism `treeHomeo (fun u => S (n, u))` for every `n : Nat`."
+    - source: "Theorem 5.4 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.effectiveCantorIso_sigma11_oneOne_hard"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Promise one-one `Sigma^1_1`-hardness of both `EffectiveCantorIso` and `EffectiveCantorFlipIso` via uniformly `16`-Lipschitz, asymptotically fixed, zero-entropy computable Cantor homeomorphisms."
+    - source: "Theorem 5.5 (paper/mathoverflow_371102.tex); affirmative resolution of MathOverflow question 371102"
+      lean: "Mathoverflow371102.effectiveCantorIso_sigma11_complete"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Main theorem (resolving Ville Salo's MathOverflow question 371102): the index set `EffectiveCantorIso` of Godel-coded pairs of oracle Turing machines defining topologically conjugate homeomorphisms of `X = {0, 1}^Nat` is `Sigma^1_1`-complete."
+    - source: "Theorem 5.6 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.effectiveCantorFlipIso_sigma11_complete"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Flip-conjugacy strengthening: the index set `EffectiveCantorFlipIso` of Godel-coded pairs of oracle machines defining flip-conjugate homeomorphisms of `X = {0, 1}^Nat` is also `Sigma^1_1`-complete."
+    - source: "Theorem 5.7 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.effectiveCantorIso_not_pi11_delta11_arithmetical"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Analytical and arithmetical non-membership: `EffectiveCantorIso` is neither `Pi^1_1`, nor hyperarithmetical (`Delta^1_1`), nor in any finite level of the arithmetical hierarchy."
+    - source: "Theorem 5.8 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.effectiveCantorComputableIso_sigma03_complete"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Exact `Sigma^0_3`-completeness of the effective (computable) conjugacy problem `EffectiveCantorComputableIso`: restricting the intertwining homeomorphism `phi` to be computable collapses the complexity from `Sigma^1_1`-complete to the third level `Sigma^0_3` of the arithmetical hierarchy."
+    - source: "Theorem 5.9 (paper/mathoverflow_371102.tex)"
+      lean: "Mathoverflow371102.exists_conjugate_not_computably_conjugate"
+      module: "Mathoverflow371102"
+      status: "proved"
+      note: "Strict gap between effective and topological conjugacy of computable Cantor dynamics: every computably conjugate pair belongs to `EffectiveCantorIso`, and there exist two uniformly `16`-Lipschitz, asymptotically fixed, zero-entropy computable Cantor homeomorphisms that are topologically conjugate in `Homeo({0, 1}^Nat)` yet possess no computable conjugating homeomorphism."

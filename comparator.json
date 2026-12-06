@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow371102.decodeOracle_encodeOracle_bijection",
+    "Mathoverflow371102.mem_evalOracle_iff_evalOracleN",
+    "Mathoverflow371102.primrec_evalOracleN",
+    "Mathoverflow371102.exists_oracleCode_iff_recursiveIn",
+    "Mathoverflow371102.continuous_of_definesCantorMap",
+    "Mathoverflow371102.exists_definesCantorHomeo_iff_bijective",
+    "Mathoverflow371102.effectiveCantorIso_oneOneEquiv_direct",
+    "Mathoverflow371102.hierarchy_separation_of_isSigma11Complete",
+    "Mathoverflow371102.effectiveCantorHomeo_pi02_complete",
+    "Mathoverflow371102.isSigma11_effectiveCantorIso_and_flip",
+    "Mathoverflow371102.treeHomeoMap_lookahead_five",
+    "Mathoverflow371102.treeHomeoMap_left_inv",
+    "Mathoverflow371102.treeHomeoMap_right_inv",
+    "Mathoverflow371102.continuous_treeHomeoMap",
+    "Mathoverflow371102.continuous_treeHomeoInvMap",
+    "Mathoverflow371102.not_treeHomeo_lookahead_four",
+    "Mathoverflow371102.treeHomeo_asymptotically_fixed",
+    "Mathoverflow371102.treeHomeo_linear_orbit_complexity",
+    "Mathoverflow371102.treeHomeo_heteroclinic_iff",
+    "Mathoverflow371102.treeHomeo_conjugate_iff_rootedTreesIso",
+    "Mathoverflow371102.treeHomeo_not_conjugate_symm",
+    "Mathoverflow371102.kleene_brouwer_illFounded_iff",
+    "Mathoverflow371102.kbUnfold_iso_iff_hasInfiniteBranch",
+    "Mathoverflow371102.uniform_oracleCode_for_treeHomeo",
+    "Mathoverflow371102.effectiveCantorIso_sigma11_oneOne_hard",
+    "Mathoverflow371102.effectiveCantorIso_sigma11_complete",
+    "Mathoverflow371102.effectiveCantorFlipIso_sigma11_complete",
+    "Mathoverflow371102.effectiveCantorIso_not_pi11_delta11_arithmetical",
+    "Mathoverflow371102.effectiveCantorComputableIso_sigma03_complete",
+    "Mathoverflow371102.exists_conjugate_not_computably_conjugate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
