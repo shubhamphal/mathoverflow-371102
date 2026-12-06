@@ -37,7 +37,7 @@ project:
 
 classification:
   arxiv: ["math.DS", "math.LO"]
-  msc2020: ["03D55", "03D80", "03E15", "37B05", "37B10", "54H20"]
+  msc2020: ["03D55", "03D80", "03E15", "37B05", "37B10"]
 
 sources:
   - title: "Lightface Analytic Completeness of Topological Conjugacy for Effective Cantor Dynamics"
