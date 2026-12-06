@@ -2798,8 +2798,8 @@ private lemma prENA :
    | nil => intro acc; simp
    | cons s ls ih =>
     intro acc; rw [List.foldl_cons, List.filter_cons]
-    cases isEV (evalOracleN q.1.1.1 q.1.1.2 (decodeOracle q.1.2) s) <;>
-     simp [ih, List.append_assoc]
+    cases isEV (evalOracleN q.1.1.1 q.1.1.2 (decodeOracle q.1.2) s)
+    exacts [ih acc, (ih (acc ++ [s])).trans (by simp [List.append_assoc])]
  have hc2 := prNB.comp (Primrec.list_length.comp hfilt) (Primrec.fst.comp Primrec.snd)
  have hbr := prDEO.comp (prEON.comp (Primrec.pair Primrec.id ht))
  exact (Primrec.cond (Primrec.and.comp hc1 hc2) hbr (Primrec.const none)).of_eq fun q => by
@@ -6904,8 +6904,8 @@ private lemma coLFN {β' : Type} [Primcodable β'] {fl : β' → List ℕ}
   | nil => intro init; cases init <;> rfl
   | cons r rs ihr =>
    intro init; cases init with
-   | some _ => simp [ihr]
-   | none => simp only [List.foldl_cons, List.find?_cons]; cases fp z r <;> simp [ihr]
+   | some v => rw [List.foldl_cons]; exact ihr (some v)
+   | none => rw [List.foldl_cons, List.find?_cons]; cases fp z r; exacts [ihr none, ihr (some r)]
 private lemma coPEH (α : List ℕ → ℕ ≃ ℕ) (φ : (ℕ → Bool) ≃ₜ (ℕ → Bool))
  (hφ_eq : ∀ x, φ x = phiEval α x)
  (hcomp : Computable (fun q : List ℕ × ℕ => (α q.1 q.2, (α q.1).symm q.2))) :
@@ -7750,8 +7750,8 @@ private lemma prKL : Primrec₂ kbLt := by
     | nil => intro init; cases init <;> rfl
     | cons r rs ihr =>
      intro init; cases init with
-     | some v => simp [ihr]
-     | none => simp only [List.foldl_cons, List.find?_cons]; cases fp z r <;> simp [ihr]
+     | some v => rw [List.foldl_cons]; exact ihr (some v)
+     | none => rw [List.foldl_cons, List.find?_cons]; cases fp z r; exacts [ihr none, ihr (some r)]
  have hn : Primrec (fun p : List ℕ × List ℕ => min p.1.length p.2.length) :=
   Primrec.nat_min.comp (Primrec.list_length.comp Primrec.fst)
    (Primrec.list_length.comp Primrec.snd)
